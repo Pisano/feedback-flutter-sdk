@@ -12,8 +12,9 @@ let package = Package(
         .library(name: "feedback-flutter-sdk", targets: ["feedback_flutter_sdk"])
     ],
     dependencies: [
-        // Mirrors the `s.dependency 'Pisano', '~> 2.0.0'` constraint of the podspec.
-        .package(url: "https://github.com/Pisano/pisano-ios.git", .upToNextMinor(from: "2.0.0"))
+        // 2.0.x like the podspec's `s.dependency 'Pisano', '~> 2.0.0'`, from 2.0.1:
+        // the CocoaPods Trunk is read-only and stops at 2.0.0, SPM has the fixes.
+        .package(url: "https://github.com/Pisano/pisano-ios.git", .upToNextMinor(from: "2.0.1"))
     ],
     targets: [
         .target(

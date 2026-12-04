@@ -57,6 +57,17 @@ Then run:
 flutter pub get
 ```
 
+### iOS: native Pisano 2.0.1
+
+- **Swift Package Manager:** the plugin resolves `pisano-ios` 2.0.x from 2.0.1 by itself.
+- **CocoaPods (Swift Package Manager turned off):** the CocoaPods Trunk became read-only on December 2, 2026 and stops at Pisano **2.0.0**. To get native iOS 2.0.1 (links that leave the survey open in an in-app browser), add this line to the `Runner` target in `ios/Podfile`, then run `pod update Pisano` in `ios/`:
+
+```ruby
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+```
+
+  Add it only when Swift Package Manager is off for iOS. With Swift Package Manager on, the plugin already brings Pisano and the line embeds the framework twice (`Multiple commands produce … PisanoFeedback.framework`). `example/ios/Podfile` shows how to add it only in CocoaPods mode.
+
 ## 🚀 Quick Start (Flutter)
 
 ### 1) Import
