@@ -30,8 +30,15 @@ test/                   # Dart unit tests (channel mocks)
 
 Native SDK dependencies:
 
-- Android: `co.pisano:feedback:2.0.0`
-- iOS: `Pisano (~> 2.0.0)` (CocoaPods) / `pisano-ios` from `2.0.0` (Swift Package Manager), iOS 15.0+
+- Android: `co.pisano:feedback:2.0.1`
+- iOS: `Pisano (~> 2.0.0)` (CocoaPods) / `pisano-ios` 2.0.x from `2.0.1` (Swift Package Manager), iOS 15.0+
+
+  The CocoaPods Trunk is read-only since 2026-12-02 and stops at 2.0.0. Keep the
+  podspec at `~> 2.0.0` (Trunk cannot satisfy `~> 2.0.1`, so `pod install` would
+  fail for apps without a git override); apps and `example/ios/Podfile` take
+  2.0.1 with `pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'`,
+  only when Swift Package Manager is off: with it on, the plugin's Package.swift
+  already brings Pisano and the pod would embed `PisanoFeedback.framework` twice.
 
 Any backend communication happens through these native SDKs. Keep versions in
 `android/build.gradle`, `ios/feedback_flutter_sdk.podspec` and
