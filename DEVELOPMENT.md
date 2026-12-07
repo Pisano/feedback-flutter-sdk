@@ -30,7 +30,7 @@ test/                   # Dart unit tests (channel mocks)
 
 Native SDK dependencies:
 
-- Android: `co.pisano:feedback:2.0.0`
+- Android: `co.pisano:feedback:2.0.1`
 - iOS: `Pisano (~> 2.0.0)` (CocoaPods) / `pisano-ios` 2.0.x from `2.0.1` (Swift Package Manager), iOS 15.0+
 
   The CocoaPods Trunk is read-only since 2026-12-02 and stops at 2.0.0. Keep the
