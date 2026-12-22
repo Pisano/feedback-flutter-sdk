@@ -1,3 +1,18 @@
+## 1.0.1
+
+No API changes. Takes the native fixes released since 1.0.0:
+
+* Android: `co.pisano:feedback` **2.0.2** (was 2.0.0). Links that leave the
+  survey open in a Custom Tab, so the user can get back to the app (2.0.1). In
+  a bottom sheet survey the text field no longer stays behind the keyboard
+  (2.0.2).
+* iOS: Swift Package Manager resolves `pisano-ios` 2.0.x from **2.0.1**: links
+  that leave the survey open in an in-app browser with a Close button. The
+  podspec stays `Pisano ~> 2.0.0` because the CocoaPods Trunk is read-only and
+  stops at 2.0.0; with CocoaPods, add
+  `pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'`
+  to `ios/Podfile` (see the README).
+
 ## 1.0.0
 
 Moves the plugin onto the native Pisano 2.0 SDKs (iOS `Pisano ~> 2.0.0`,
