@@ -40,7 +40,7 @@ dependencies:
   feedback_flutter_sdk:
     git:
       url: https://github.com/Pisano/feedback-flutter-sdk.git
-      ref: 1.0.0
+      ref: 1.0.1
 ```
 
 ### Option B) Local path (during development)
@@ -56,6 +56,10 @@ Then run:
 ```bash
 flutter pub get
 ```
+
+### Android: native `co.pisano:feedback` 2.0.2
+
+The plugin brings `co.pisano:feedback` 2.0.2 by itself; nothing to add to your app.
 
 ### iOS: native Pisano 2.0.1
 

@@ -1,5 +1,5 @@
 PODS:
-  - feedback_flutter_sdk (1.0.0):
+  - feedback_flutter_sdk (1.0.1):
     - Flutter
     - Pisano (~> 2.0.0)
   - Flutter (1.0.0)
@@ -25,7 +25,7 @@ CHECKOUT OPTIONS:
     :tag: 2.0.1
 
 SPEC CHECKSUMS:
-  feedback_flutter_sdk: 1bd60a176c43e754350e6e20182053fbfc6afa70
+  feedback_flutter_sdk: 9a745b91c0c26154d0db1890dc54b93fe67d4aa0
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   Pisano: db21ec513c2dc56e9fccf3098abb81dcde690709
 
