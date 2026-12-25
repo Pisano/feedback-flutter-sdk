@@ -21,7 +21,7 @@ If you’re looking for the native iOS sample apps, see the Pisano iOS sample re
 | Flutter | **3.0+** | Tested with Flutter `3.38.3` / Dart `3.10.1`. The Swift Package Manager path needs a Flutter version with SPM support turned on. |
 | Dart | **2.17+** | — |
 | iOS | **iOS 15.0+ · Xcode 16+** | Native Pisano SDK 2.0. Swift Package Manager **or** CocoaPods `>= 1.13`. |
-| Android | **`minSdk` 21 · JDK 17** | The native `co.pisano:feedback` 2.0 AAR requires `minSdk` 21 (the build fails below). It sets no `compileSdk` minimum for your app: use what your Flutter version and Google Play's target API rule ask for. |
+| Android | **`minSdk` 21 · JDK 17** | The native `co.pisano:feedback` 2.0 AAR requires `minSdk` 21 (the build fails below). From native 2.0.3 on, your app's `compileSdk` must be 34 or higher. |
 | Platforms | `android`, `ios` | No web or desktop. |
 
 Minimum versions are raised only in a major or `0.x` minor release, with a migration note.
@@ -57,17 +57,17 @@ Then run:
 flutter pub get
 ```
 
-### Android: native `co.pisano:feedback` 2.0.2
+### Android: native `co.pisano:feedback` 2.0.4
 
-The plugin brings `co.pisano:feedback` 2.0.2 by itself; nothing to add to your app.
+The plugin brings `co.pisano:feedback` 2.0.4 by itself; nothing to add to your app.
 
-### iOS: native Pisano 2.0.1
+### iOS: native Pisano 2.0.2
 
-- **Swift Package Manager:** the plugin resolves `pisano-ios` 2.0.x from 2.0.1 by itself.
-- **CocoaPods (Swift Package Manager turned off):** the CocoaPods Trunk became read-only on December 2, 2026 and stops at Pisano **2.0.0**. To get native iOS 2.0.1 (links that leave the survey open in an in-app browser), add this line to the `Runner` target in `ios/Podfile`, then run `pod update Pisano` in `ios/`:
+- **Swift Package Manager:** the plugin resolves `pisano-ios` 2.0.x from 2.0.2 by itself.
+- **CocoaPods (Swift Package Manager turned off):** the CocoaPods Trunk became read-only on December 2, 2026 and stops at Pisano **2.0.0**. To get native iOS 2.0.2, add this line to the `Runner` target in `ios/Podfile`, then run `pod update Pisano` in `ios/`:
 
 ```ruby
-pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.2'
 ```
 
   Add it only when Swift Package Manager is off for iOS. With Swift Package Manager on, the plugin already brings Pisano and the line embeds the framework twice (`Multiple commands produce … PisanoFeedback.framework`). `example/ios/Podfile` shows how to add it only in CocoaPods mode.
@@ -170,12 +170,14 @@ await feedbackSdk.clear();
 - **`Future<bool> init(applicationId, accessKey, apiUrl, feedbackUrl, eventUrl, {debugLogging, required code})`**
   - Must be called before `show` / `track`. `code` is the survey/channel code from the Pisano panel.
   - Completes with `true` once the SDK is set up, `false` when it failed (wrong credentials or URL, network error).
+  - Android: the request is sent, and the future completes, when the app is in the foreground. Do not `await` it in background work such as a push handler.
 - **`Future<FeedbackCallback> show({viewMode, title, titleFontSize, code, language, customer, payload, dismissOnDrag})`**
   - Completes **once** with the result (see [`FeedbackCallback`](#feedbackcallback)).
   - `code` is optional; if omitted, the boot code is used.
   - `dismissOnDrag` (bottom sheet only, default `false`) lets the user drag the sheet away.
 - **`Future<bool> healthCheck({code, language, customer, payload})`**
-  - Whether `show()` would open a survey right now, without showing anything.
+  - Whether a survey can be shown right now, without showing anything. `false` when it was already shown (display once), the channel is gated, the SDK is not initialized, or the check failed.
+  - The display rate is not checked: after a `true`, `show()` can still complete with `displayRateLimited`. If your app has more than one survey, pass the `code` of the one you are about to show.
 - **`Future<bool> track(event, {language, customer, payload})`**
   - Sends a custom event to the trigger engine; completes with `true` when the server accepted it (`false`: not initialized, no `eventUrl`, no connection, or the request failed). A survey it triggers opens on its own and reports through `events`.
 - **`Stream<PisanoEvent> events`** — see [Survey events](#pisanoevent--survey-events).

@@ -320,9 +320,11 @@ class FeedbackFlutterSdk {
     return _callback(result);
   }
 
-  /// Whether [show] would open a survey right now for this customer and
-  /// context, without showing anything. `false` when the channel is gated,
-  /// the SDK is not initialized, or the check failed.
+  /// Whether a survey can be shown right now for this customer and context,
+  /// without showing anything. `false` when it was already shown (display
+  /// once), the channel is gated, the SDK is not initialized, or the check
+  /// failed. The display rate is not checked: after a `true`, [show] can still
+  /// complete with [FeedbackCallback.displayRateLimited].
   Future<bool> healthCheck(
       {String? code,
       String? language,
