@@ -1,3 +1,20 @@
+## 1.0.2
+
+No API changes. Takes the native fixes released since 1.0.1:
+
+* Android: `co.pisano:feedback` **2.0.4** (was 2.0.2).
+  * `init()` sends its request, and completes, when the app is in the
+    foreground. A process that Android starts in the background sends nothing.
+  * `healthCheck()` no longer uses up a turn of the display rate, so it does
+    not stop the next `show()` from opening the survey.
+  * In a bottom sheet survey the first taps work while the keyboard is open,
+    and the sheet returns to half height after the keyboard closes.
+  * Your app's `compileSdk` must be 34 or higher.
+* iOS: Swift Package Manager resolves `pisano-ios` 2.0.x from **2.0.2**.
+  `healthCheck()` completes with `false` when the survey was already shown and
+  display once blocks it, as on Android. Before, it completed with `true`. With
+  CocoaPods, change the tag in `ios/Podfile` to `2.0.2` (see the README).
+
 ## 1.0.1
 
 No API changes. Takes the native fixes released since 1.0.0:
