@@ -2,14 +2,30 @@
 
 No API changes. Takes the native fixes released since 1.0.1:
 
-* Android: `co.pisano:feedback` **2.0.4** (was 2.0.2).
-  * `init()` sends its request, and completes, when the app is in the
-    foreground. A process that Android starts in the background sends nothing.
-  * `healthCheck()` no longer uses up a turn of the display rate, so it does
-    not stop the next `show()` from opening the survey.
-  * In a bottom sheet survey the first taps work while the keyboard is open,
-    and the sheet returns to half height after the keyboard closes.
-  * Your app's `compileSdk` must be 34 or higher.
+* Android: `co.pisano:feedback` **2.0.4** (was 2.0.2), which brings two native
+  releases.
+  * From **2.0.4**:
+    * `init()` no longer sends a request while the app is in the background, for
+      example when a push starts it. The request is sent, and the future
+      completes, when the app comes to the foreground, so background work must
+      not wait for it. This needs `androidx.startup.InitializationProvider` and
+      its `ProcessLifecycleInitializer` in the merged manifest; without them the
+      request is sent at once, as before.
+    * `healthCheck()` no longer uses up a turn of the display rate, so it does
+      not stop the next `show()` from opening the survey. It can still complete
+      with `true` while `show()` completes with `displayRateLimited`.
+    * Calling `clear()` before `init()` no longer turns off the display rate and
+      display once until the app is restarted.
+  * From **2.0.3** (bottom sheet surveys):
+    * The first taps, for example on the submit button, are no longer ignored
+      while the keyboard is open.
+    * After the keyboard closes, a sheet that was expanded only because of it
+      returns to half height and keeps the page where it was.
+    * The sheet can be dragged while the keyboard is open; this closes the
+      keyboard.
+    * Material Components is updated from 1.4.0 to 1.12.0. An app with older
+      versions is upgraded to `material` 1.12.0, `appcompat` 1.6.1, `core` 1.13.0
+      and `activity` 1.8.0. Your app's `compileSdk` must be 34 or higher.
 * iOS: Swift Package Manager resolves `pisano-ios` 2.0.x from **2.0.2**.
   `healthCheck()` completes with `false` when the survey was already shown and
   display once blocks it, as on Android. Before, it completed with `true`. With

@@ -61,6 +61,11 @@ flutter pub get
 
 The plugin brings `co.pisano:feedback` 2.0.4 by itself; nothing to add to your app.
 
+- `init()` waits for the foreground only when `androidx.startup.InitializationProvider` and its `ProcessLifecycleInitializer` are in the merged manifest. They are there by default. If your app removes them, `init()` sends its request at once, also in the background.
+- It brings Material Components 1.12.0, `appcompat` 1.6.1, `core` 1.13.0 and `activity` 1.8.0. An app that declares older versions is upgraded to these.
+
+See the [changelog](CHANGELOG.md) for what changed in native 2.0.3 and 2.0.4.
+
 ### iOS: native Pisano 2.0.2
 
 - **Swift Package Manager:** the plugin resolves `pisano-ios` 2.0.x from 2.0.2 by itself.
