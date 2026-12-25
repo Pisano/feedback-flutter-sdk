@@ -40,7 +40,7 @@ dependencies:
   feedback_flutter_sdk:
     git:
       url: https://github.com/Pisano/feedback-flutter-sdk.git
-      ref: 1.0.1
+      ref: 1.0.2
 ```
 
 ### Option B) Local path (during development)
